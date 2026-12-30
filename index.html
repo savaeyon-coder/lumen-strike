@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#07061a">
+<meta name="description" content="Lumen Strike — gioco arcade HTML5 gratuito di SAVAELYON. Difendi il nucleo di luce dalle ondate di ombre.">
+<title>Lumen Strike · SAVAELYON</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307061a'/%3E%3Cpath d='M32 6 L40 28 L60 32 L40 36 L32 58 L24 36 L4 32 L24 28 Z' fill='%235ef2ff'/%3E%3Ccircle cx='32' cy='32' r='6' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" aria-label="Lumen Strike"></canvas>
+
+  <div id="hud" class="hidden">
+    <div class="hud-left">
+      <div class="hud-score"><span id="score">0</span></div>
+      <div class="hud-sub"><span data-it>Record</span><span data-en>Best</span> <b id="best">0</b> · <span data-it>Ondata</span><span data-en>Wave</span> <b id="wave">1</b></div>
+    </div>
+    <div class="hud-mid" id="comboBox"><span id="combo">x1</span></div>
+    <div class="hud-right">
+      <div id="lives" aria-label="vite / lives"></div>
+      <div class="hud-btns">
+        <button id="btnSound" class="icon-btn" type="button" aria-label="Audio">♪</button>
+        <button id="btnPause" class="icon-btn" type="button" aria-label="Pausa / Pause">❚❚</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="touch" class="hidden" aria-hidden="true">
+    <div id="stickBase"><div id="stickKnob"></div></div>
+    <button id="btnDash" type="button"><span>DASH</span><i id="dashCd"></i></button>
+  </div>
+
+  <section id="screenStart" class="overlay">
+    <div class="panel">
+      <div class="logo" aria-hidden="true"></div>
+      <h1>LUMEN<span>STRIKE</span></h1>
+      <p class="tag"><span data-it>Difendi il nucleo di luce. Sopravvivi alle ondate di ombre.</span><span data-en>Defend the core of light. Survive the waves of shadows.</span></p>
+      <button id="btnPlay" class="btn primary" type="button"><span data-it>GIOCA</span><span data-en>PLAY</span></button>
+      <div class="bestline"><span data-it>Record</span><span data-en>Best</span>: <b id="bestStart">0</b></div>
+      <div class="help">
+        <p><b>PC</b> · <span data-it>Muovi: WASD / frecce · Mira: mouse · Spara: clic o Spazio · Dash: Shift · Pausa: P / Esc</span><span data-en>Move: WASD / arrows · Aim: mouse · Shoot: click or Space · Dash: Shift · Pause: P / Esc</span></p>
+        <p><b>Mobile</b> · <span data-it>Joystick a sinistra, DASH a destra. La nave spara da sola verso l'ombra più vicina.</span><span data-en>Joystick on the left, DASH on the right. The ship auto-fires at the nearest shadow.</span></p>
+      </div>
+      <div class="foot">
+        <button class="linkbtn langBtn" type="button">IT / EN</button>
+        <button class="linkbtn supportBtn" type="button"><span data-it>Supporta il progetto</span><span data-en>Support the project</span></button>
+        <button id="btnSoundStart" class="linkbtn" type="button"><span data-it>Audio</span><span data-en>Sound</span>: <b class="soundState">ON</b></button>
+      </div>
+      <div class="credit">© SAVAELYON</div>
+    </div>
+  </section>
+
+  <section id="screenPause" class="overlay hidden">
+    <div class="panel small">
+      <h2><span data-it>PAUSA</span><span data-en>PAUSED</span></h2>
+      <button id="btnResume" class="btn primary" type="button"><span data-it>RIPRENDI</span><span data-en>RESUME</span></button>
+      <button id="btnRestartP" class="btn" type="button"><span data-it>RICOMINCIA</span><span data-en>RESTART</span></button>
+      <button id="btnMenuP" class="btn" type="button"><span data-it>MENU</span><span data-en>MENU</span></button>
+      <div class="foot">
+        <button class="linkbtn supportBtn" type="button"><span data-it>Supporta il progetto</span><span data-en>Support the project</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenOver" class="overlay hidden">
+    <div class="panel small">
+      <h2><span data-it>IL NUCLEO SI È SPENTO</span><span data-en>THE CORE WENT DARK</span></h2>
+      <div class="stats">
+        <div><span data-it>Punteggio</span><span data-en>Score</span><b id="finalScore">0</b></div>
+        <div><span data-it>Ondata</span><span data-en>Wave</span><b id="finalWave">1</b></div>
+        <div><span data-it>Record</span><span data-en>Best</span><b id="finalBest">0</b></div>
+      </div>
+      <div id="newBest" class="newbest hidden"><span data-it>NUOVO RECORD!</span><span data-en>NEW BEST!</span></div>
+      <button id="btnRetry" class="btn primary" type="button"><span data-it>RIPROVA</span><span data-en>RETRY</span></button>
+      <button id="btnMenuO" class="btn" type="button"><span data-it>MENU</span><span data-en>MENU</span></button>
+      <div class="foot">
+        <button class="linkbtn supportBtn" type="button"><span data-it>Supporta il progetto</span><span data-en>Support the project</span></button>
+      </div>
+    </div>
+  </section>
+
+  <section id="screenSupport" class="overlay hidden" role="dialog" aria-modal="true">
+    <div class="panel small support">
+      <h2><span data-it>Supporta il progetto</span><span data-en>Support the project</span></h2>
+      <p class="tag"><span data-it>Lumen Strike è gratuito. Se ti è piaciuto, puoi sostenere SAVAELYON con una donazione volontaria in USDC.</span><span data-en>Lumen Strike is free. If you enjoyed it, you can support SAVAELYON with a voluntary USDC donation.</span></p>
+      <div class="addr">
+        <div class="addr-label">USDC · <span data-it>rete</span><span data-en>network</span> EVM (Ethereum, Base, Polygon, Arbitrum…)</div>
+        <div class="addr-row"><code id="addrEvm">0xd503F3057419eF3117bfE0C1C1c4182d04484857</code><button class="btn copy" type="button" data-copy="addrEvm"><span data-it>Copia</span><span data-en>Copy</span></button></div>
+      </div>
+      <div class="addr">
+        <div class="addr-label">USDC · <span data-it>rete</span><span data-en>network</span> Solana</div>
+        <div class="addr-row"><code id="addrSol">3gpNRr4pZqwpsXW6Ta1sFhJxSfdC824foT99fKM6ZEGp</code><button class="btn copy" type="button" data-copy="addrSol"><span data-it>Copia</span><span data-en>Copy</span></button></div>
+      </div>
+      <p class="warn"><span data-it>Invia solo USDC sulla rete indicata: un token o una rete diversi possono far perdere i fondi.</span><span data-en>Send only USDC on the indicated network: a different token or network may result in lost funds.</span></p>
+      <a class="btn" href="https://savaeyon-coder.github.io" target="_blank" rel="noopener noreferrer"><span data-it>Vetrina SAVAELYON</span><span data-en>SAVAELYON storefront</span></a>
+      <button id="btnCloseSupport" class="btn primary" type="button"><span data-it>CHIUDI</span><span data-en>CLOSE</span></button>
+    </div>
+  </section>
+
+  <div id="rotate" class="hidden"><span data-it>Ruota il dispositivo per giocare meglio</span><span data-en>Rotate your device for a better view</span></div>
+</div>
+<script src="js/audio.js"></script>
+<script src="js/game.js"></script>
+</body>
+</html>
